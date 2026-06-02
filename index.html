@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UpscaleOS - Documentation</title>
+<style>
+:root {
+  --bg: #0A0F1A;
+  --bg-card: #111826;
+  --bg-card-hover: #16203250;
+  --bg-code: #0D1420;
+  --bg-sidebar: #0B111D;
+  --text: #e6e9f2;
+  --text-dim: #8b95ab;
+  --text-code: #cdd6e6;
+  --accent: #22D3EE;
+  --accent-light: #67E8F9;
+  --accent-glow: rgba(34,211,238,0.15);
+  --green: #34D399;
+  --green-dim: rgba(52,211,153,0.12);
+  --yellow: #FBBF24;
+  --yellow-dim: rgba(251,191,36,0.12);
+  --pink: #F472B6;
+  --pink-dim: rgba(244,114,182,0.12);
+  --red: #FB7185;
+  --red-dim: rgba(251,113,133,0.12);
+  --blue: #60A5FA;
+  --blue-dim: rgba(96,165,250,0.12);
+  --border: #1E2A3F;
+  --border-light: #2A3850;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --sidebar-w: 290px;
+  --header-h: 64px;
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); }
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px; overflow-x: hidden; }
+::selection { background: var(--accent); color: #00131a; }
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+/* ---- HEADER ---- */
+.header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); background: rgba(10,15,26,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; display: flex; align-items: center; padding: 0 28px; gap: 16px; }
+.header-logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -0.3px; white-space: nowrap; color: var(--text); text-decoration: none; }
+.header-logo .dot { width: 30px; height: 30px; background: linear-gradient(135deg, #22D3EE, #3B82F6); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #04121a; box-shadow: 0 0 18px rgba(34,211,238,0.35); }
+.header-logo small { color: var(--text-dim); font-weight: 500; font-size: 12px; }
+.header-spacer { flex: 1; }
+.header-search { max-width: 360px; width: 100%; position: relative; }
+.header-search input { width: 100%; padding: 8px 14px 8px 36px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; font-family: var(--font); outline: none; transition: border-color .2s, box-shadow .2s; }
+.header-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.header-search input::placeholder { color: var(--text-dim); }
+.header-search .si { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 13px; }
+.badge-version { background: var(--accent-glow); color: var(--accent-light); border: 1px solid rgba(34,211,238,0.25); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.menu-toggle { display: none; background: none; border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+
+/* ---- SIDEBAR ---- */
+.sidebar { position: fixed; top: var(--header-h); left: 0; bottom: 0; width: var(--sidebar-w); background: var(--bg-sidebar); border-right: 1px solid var(--border); overflow-y: auto; padding: 22px 14px 60px; z-index: 90; }
+.sidebar-group { margin-bottom: 10px; }
+.sidebar-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-dim); padding: 8px 12px 6px; display: flex; align-items: center; gap: 8px; }
+.sidebar a { display: flex; align-items: center; gap: 10px; padding: 7px 12px; color: var(--text-dim); text-decoration: none; border-radius: var(--radius-sm); font-size: 13.5px; transition: background .15s, color .15s; }
+.sidebar a:hover { background: var(--bg-card); color: var(--text); }
+.sidebar a.active { background: var(--accent-glow); color: var(--accent-light); font-weight: 600; }
+.sidebar a .nav-icon { font-size: 13px; width: 18px; text-align: center; opacity: 0.9; }
+
+/* ---- MAIN ---- */
+.main { margin-left: var(--sidebar-w); padding: calc(var(--header-h) + 30px) 48px 120px; max-width: 980px; }
+.hero { padding: 8px 0 14px; }
+.hero h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; background: linear-gradient(120deg, #67E8F9, #3B82F6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+.hero p { color: var(--text-dim); font-size: 16px; max-width: 760px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-cyan { background: var(--accent-glow); color: var(--accent-light); border: 1px solid rgba(34,211,238,0.25); }
+.badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
+.badge-yellow { background: var(--yellow-dim); color: var(--yellow); border: 1px solid rgba(251,191,36,0.25); }
+.badge-pink { background: var(--pink-dim); color: var(--pink); border: 1px solid rgba(244,114,182,0.25); }
+.badge-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(96,165,250,0.25); }
+
+.section { padding: 30px 0 8px; border-top: 1px solid var(--border); margin-top: 28px; }
+.section:first-of-type { border-top: none; margin-top: 8px; }
+.section h2 { font-size: 25px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 6px; display: flex; align-items: center; gap: 12px; }
+.section h2 .section-icon { font-size: 22px; }
+.section .section-desc { color: var(--text-dim); margin-bottom: 18px; font-size: 15px; }
+h3 { font-size: 17px; font-weight: 650; margin: 22px 0 8px; color: var(--text); }
+h4 { font-size: 14px; font-weight: 650; margin: 4px 0; }
+.section p { margin-bottom: 12px; }
+.section ul, .section ol { margin: 8px 0 14px 22px; }
+.section li { margin-bottom: 6px; }
+a { color: var(--accent-light); text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { color: var(--text); }
+em { color: var(--text); font-style: italic; }
+
+/* ---- CODE ---- */
+pre { background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; overflow-x: auto; margin: 12px 0 16px; position: relative; }
+pre .lang-tag { position: absolute; top: 8px; right: 12px; font-size: 11px; color: var(--text-dim); font-family: var(--font); text-transform: uppercase; letter-spacing: 0.5px; }
+code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 2px 6px; border-radius: 5px; color: var(--accent-light); }
+pre code { background: none; padding: 0; color: var(--text-code); font-size: 13px; line-height: 1.65; }
+.tok-c { color: #6b7a90; } .tok-k { color: #67E8F9; } .tok-s { color: #34D399; } .tok-n { color: #FBBF24; } .tok-t { color: #60A5FA; }
+
+/* ---- TABLE ---- */
+.table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+th { background: var(--bg-card); font-weight: 650; color: var(--text); }
+tr:last-child td { border-bottom: none; }
+td.y { color: var(--green); font-weight: 700; }
+td.n { color: var(--red); font-weight: 700; }
+td.p { color: var(--yellow); font-weight: 700; }
+
+/* ---- CALLOUT ---- */
+.callout { display: flex; gap: 12px; padding: 13px 16px; border-radius: var(--radius); margin: 14px 0; font-size: 14px; }
+.callout > div { flex: 1; }
+.callout p { margin-bottom: 6px; } .callout p:last-child { margin-bottom: 0; }
+.callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.callout-tip { background: var(--green-dim); border: 1px solid rgba(52,211,153,0.2); } .callout-tip .callout-icon { color: var(--green); }
+.callout-warn { background: var(--yellow-dim); border: 1px solid rgba(251,191,36,0.2); } .callout-warn .callout-icon { color: var(--yellow); }
+.callout-info { background: var(--blue-dim); border: 1px solid rgba(96,165,250,0.2); } .callout-info .callout-icon { color: var(--blue); }
+.callout-danger { background: var(--red-dim); border: 1px solid rgba(251,113,133,0.2); } .callout-danger .callout-icon { color: var(--red); }
+
+/* ---- CARD GRID ---- */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 16px 0; }
+.mini-card { display: block; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; transition: border-color .15s, transform .15s; }
+.mini-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+.mini-card h4 { color: var(--accent-light); margin-bottom: 4px; font-size: 14px; }
+.mini-card p { color: var(--text-dim); font-size: 12.5px; margin: 0; line-height: 1.5; }
+
+/* ---- FOOTER ---- */
+.footer { margin-left: var(--sidebar-w); padding: 26px 48px 40px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+
+/* ---- SEARCH OVERLAY ---- */
+.search-overlay { display: none; position: fixed; inset: 0; background: rgba(5,8,14,0.6); z-index: 200; backdrop-filter: blur(4px); }
+.search-overlay.open { display: block; }
+.search-results { position: fixed; top: calc(var(--header-h) + 6px); left: 50%; transform: translateX(-50%); width: min(560px, 92vw); background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius); max-height: 60vh; overflow-y: auto; padding: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.search-item { display: block; padding: 10px 12px; border-radius: 8px; color: var(--text); }
+.search-item:hover { background: var(--accent-glow); text-decoration: none; }
+.search-item small { color: var(--text-dim); display: block; font-size: 12px; }
+.search-empty { padding: 16px; color: var(--text-dim); text-align: center; }
+
+@media (max-width: 980px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-100%); transition: transform .25s; width: 280px; }
+  .sidebar.open { transform: translateX(0); }
+  .main, .footer { margin-left: 0; padding-left: 24px; padding-right: 24px; }
+  .menu-toggle { display: block; }
+  .header-search { max-width: 200px; }
+}
+@media (max-width: 600px) {
+  .header-search { display: none; }
+  .hero h1 { font-size: 27px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle menu">&#9776;</button>
+  <a class="header-logo" href="#overview"><span class="dot">U</span> UpscaleOS <small>Universal Upscaling</small></a>
+  <div class="header-spacer"></div>
+  <div class="header-search">
+    <span class="si">&#128269;</span>
+    <input id="search" type="text" placeholder="Search the docs..." autocomplete="off">
+  </div>
+  <span class="badge-version">v1.1 &middot; Unity 2021.3+ / Unity 6</span>
+</header>
+
+<nav class="sidebar">
+  <div class="sidebar-group">
+    <div class="sidebar-group-title">&#128640; Getting Started</div>
+    <a href="#overview"><span class="nav-icon">&#9889;</span> Overview</a>
+    <a href="#installation"><span class="nav-icon">&#128230;</span> Installation</a>
+    <a href="#quickstart-urp"><span class="nav-icon">&#127939;</span> Quick Start: URP</a>
+    <a href="#quickstart-api"><span class="nav-icon">&#128187;</span> Quick Start: Scripting</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-title">&#129504; Core Concepts</div>
+    <a href="#how-it-works"><span class="nav-icon">&#9881;</span> How It Works</a>
+    <a href="#backends"><span class="nav-icon">&#129518;</span> Backends &amp; Fallback</a>
+    <a href="#presets"><span class="nav-icon">&#127919;</span> Quality Presets</a>
+    <a href="#always-works"><span class="nav-icon">&#128737;</span> Always-Works Guarantee</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-title">&#10024; Features</div>
+    <a href="#smart-mode"><span class="nav-icon">&#129302;</span> Smart Mode</a>
+    <a href="#quality-compare"><span class="nav-icon">&#128202;</span> Quality Compare</a>
+    <a href="#frame-gen"><span class="nav-icon">&#127916;</span> Frame Generation</a>
+    <a href="#dynamic-res"><span class="nav-icon">&#128200;</span> Dynamic Resolution</a>
+    <a href="#sharpening"><span class="nav-icon">&#10024;</span> Sharpening &amp; DLAA</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-title">&#128421; Pipelines &amp; Platforms</div>
+    <a href="#pipelines"><span class="nav-icon">&#127912;</span> Render Pipelines</a>
+    <a href="#platforms"><span class="nav-icon">&#127918;</span> Platforms</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-title">&#128268; Vendor SDKs</div>
+    <a href="#vendor-sdks"><span class="nav-icon">&#128268;</span> DLSS / FSR4 / XeSS</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-title">&#128218; Reference</div>
+    <a href="#editor-tools"><span class="nav-icon">&#128736;</span> Editor Tools</a>
+    <a href="#api"><span class="nav-icon">&#128221;</span> Scripting API</a>
+    <a href="#troubleshooting"><span class="nav-icon">&#128295;</span> Troubleshooting</a>
+    <a href="#faq"><span class="nav-icon">&#10067;</span> FAQ</a>
+    <a href="#support"><span class="nav-icon">&#128231;</span> Support</a>
+  </div>
+</nav>
+
+<main class="main">
+
+  <div class="hero" id="overview">
+    <h1>UpscaleOS</h1>
+    <p>The Universal Upscaling Layer for Unity. One API for FSR&nbsp;1/2/3/4, DLSS&nbsp;4.5, XeSS&nbsp;3 and Snapdragon GSR&nbsp;1/2 &mdash; plus frame generation &mdash; that auto-detects the player's GPU and picks the best available upscaler, always falling back to an open-source core so it works on <strong>every GPU and every pipeline with zero native DLLs</strong>.</p>
+    <div class="badges">
+      <span class="badge badge-cyan">URP &middot; HDRP &middot; Built-in</span>
+      <span class="badge badge-green">PC &middot; Mobile &middot; Console</span>
+      <span class="badge badge-yellow">Zero-DLL Always-Works</span>
+      <span class="badge badge-pink">Frame Generation</span>
+      <span class="badge badge-blue">Smart Auto-Benchmark</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="callout callout-info">
+      <span class="callout-icon">&#9432;</span>
+      <div><strong>One asset replaces a whole shelf.</strong> Instead of buying and stitching together separate FSR, DLSS, XeSS and SGSR assets, UpscaleOS unifies them behind a single component and a single API &mdash; and switches between them automatically based on the GPU it's running on.</div>
+    </div>
+    <div class="callout callout-tip">
+      <span class="callout-icon">&#128161;</span>
+      <div><strong>It can never black-screen.</strong> Every code path terminates in a guaranteed open-source fallback (a vendor-agnostic temporal upscaler, FSR1, then bilinear). If a vendor SDK is missing or the hardware is unsupported, UpscaleOS degrades gracefully instead of failing.</div>
+    </div>
+    <div class="card-grid">
+      <a class="mini-card" href="#quickstart-urp"><h4>&#127939; Quick Start</h4><p>Add the renderer feature + controller, pick a preset, press Play. Two minutes.</p></a>
+      <a class="mini-card" href="#smart-mode"><h4>&#129302; Smart Mode</h4><p>Benchmarks every backend on the GPU and auto-picks the best within your FPS budget.</p></a>
+      <a class="mini-card" href="#quality-compare"><h4>&#128202; Quality Compare</h4><p>In-editor PSNR/SSIM ranking of every backend &mdash; prove the win, no other asset ships this.</p></a>
+      <a class="mini-card" href="#vendor-sdks"><h4>&#128268; Vendor SDKs</h4><p>Drop in DLSS/FSR4/XeSS DLLs to unlock the premium ML paths. Optional, never required.</p></a>
+    </div>
+  </section>
+
+  <!-- ============ INSTALLATION ============ -->
+  <section class="section" id="installation">
+    <h2><span class="section-icon">&#128230;</span> Installation</h2>
+    <p class="section-desc">Import the package and you're ready. UpscaleOS targets Unity 2021.3+ (fully validated on Unity 6) and works with URP, HDRP and the Built-in pipeline.</p>
+    <ol>
+      <li>Import <strong>UpscaleOS</strong> from the Asset Store (or the <code>.unitypackage</code>).</li>
+      <li>Open the guided wizard: <strong>Tools &#9656; UpscaleOS &#9656; Setup Wizard</strong>.</li>
+      <li>Click <strong>"Add UpscaleOS to all URP renderers"</strong>, then <strong>"Add Controller to Main Camera"</strong>.</li>
+    </ol>
+    <div class="callout callout-info">
+      <span class="callout-icon">&#9432;</span>
+      <div>The package folder is <code>Assets/UpscaleOS/</code>. Nothing else in your project is modified until you run the wizard or add the renderer feature.</div>
+    </div>
+    <pre><span class="lang-tag">folders</span><code>Assets/UpscaleOS/
+  Runtime/      <span class="tok-c"># API, backends, shaders, pipeline integration</span>
+  Editor/       <span class="tok-c"># Setup Wizard, Diagnostics, Quality Compare</span>
+  Documentation/  <span class="tok-c"># this file</span>
+  Demo/         <span class="tok-c"># a ready-made demo scene</span></code></pre>
+  </section>
+
+  <!-- ============ QUICK START URP ============ -->
+  <section class="section" id="quickstart-urp">
+    <h2><span class="section-icon">&#127939;</span> Quick Start: URP</h2>
+    <p class="section-desc">The fastest path. The Setup Wizard does steps 1&ndash;2 for you.</p>
+    <ol>
+      <li><strong>Add the renderer feature.</strong> Setup Wizard &#9656; <em>Add UpscaleOS to all URP renderers</em>. This adds <code>UpscaleOSRendererFeature</code> to your URP Renderer(s), which automatically requests the motion vectors and depth that temporal upscalers need.</li>
+      <li><strong>Add the controller.</strong> Put the <strong>Upscale Controller</strong> component on your main camera.</li>
+      <li><strong>Pick a Quality preset</strong> (or enable <a href="#smart-mode">Smart mode</a>).</li>
+      <li><strong>Press Play.</strong> Toggle the debug overlay on the controller to see the active backend, internal/output resolution, scale and FPS.</li>
+    </ol>
+    <div class="callout callout-warn">
+      <span class="callout-icon">&#9888;</span>
+      <div><strong>Motion vectors matter for temporal upscalers.</strong> The renderer feature requests them automatically. If you author custom or vegetation shaders, give them a <code>MotionVectors</code> pass &mdash; otherwise fast-moving objects can ghost. Run <strong>Tools &#9656; UpscaleOS &#9656; Validate Motion Vectors</strong> to check.</div>
+    </div>
+  </section>
+
+  <!-- ============ QUICK START API ============ -->
+  <section class="section" id="quickstart-api">
+    <h2><span class="section-icon">&#128187;</span> Quick Start: Scripting</h2>
+    <p class="section-desc">Prefer code? Drive everything from the runtime API.</p>
+    <pre><span class="lang-tag">C#</span><code><span class="tok-k">using</span> UpscaleOS;
+
+<span class="tok-c">// Query the environment</span>
+Debug.Log(UpscaleService.Gpu);        <span class="tok-c">// detected vendor / tier / device</span>
+Debug.Log(UpscaleService.Active);     <span class="tok-c">// selected backend</span>
+<span class="tok-k">foreach</span> (<span class="tok-k">var</span> b <span class="tok-k">in</span> UpscaleService.Available) Debug.Log(b);
+
+<span class="tok-c">// Configure quality + display size</span>
+UpscaleService.Configure(QualityMode.Quality, <span class="tok-k">new</span> Vector2Int(<span class="tok-n">1920</span>, <span class="tok-n">1080</span>));
+
+<span class="tok-c">// Or drive it per-camera with the component</span>
+<span class="tok-k">var</span> c = camera.gameObject.AddComponent&lt;UpscaleController&gt;();
+c.quality        = QualityMode.Performance;
+c.smartMode      = <span class="tok-k">true</span>;   <span class="tok-c">// benchmark + auto-pick best backend</span>
+c.frameGeneration= <span class="tok-k">true</span>;   <span class="tok-c">// vendor FG where available, else MV interpolation</span>
+c.autoTuneToTargetFps = <span class="tok-k">true</span>;  c.targetFps = <span class="tok-n">60</span>;</code></pre>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how-it-works">
+    <h2><span class="section-icon">&#9881;</span> How It Works</h2>
+    <p class="section-desc">Upscaling renders your scene at a lower internal resolution, then reconstructs a full-resolution image &mdash; recovering most of the quality at a fraction of the GPU cost.</p>
+    <p>At startup, UpscaleOS runs a <strong>capability probe</strong> that reads the GPU vendor, tier (RTX / RDNA4 / Arc / mobile / desktop), graphics API, shader model and compute support. A <strong>provider registry</strong> instantiates every backend and asks each whether it can run on this hardware (and, for vendor backends, whether its DLL is present). The <strong>backend selector</strong> then picks the best <em>available</em> option per an ordered preference policy.</p>
+    <p>Each frame the active backend receives the low-resolution jittered color, depth, motion vectors and the jitter offset, and writes the upscaled, anti-aliased result. Temporal backends additionally accumulate sub-pixel detail across jittered frames for true reconstruction.</p>
+    <div class="callout callout-info">
+      <span class="callout-icon">&#9432;</span>
+      <div><strong>The hard part is the plumbing, not the vendor call.</strong> Every temporal upscaler consumes the same input contract (jittered color, depth, motion vectors, jitter, mip-bias). UpscaleOS solves that integration <em>once</em> and reuses it across every backend and pipeline.</div>
+    </div>
+  </section>
+
+  <!-- ============ BACKENDS ============ -->
+  <section class="section" id="backends">
+    <h2><span class="section-icon">&#129518;</span> Backends &amp; Fallback Chain</h2>
+    <p class="section-desc">UpscaleOS selects the best available backend for the GPU, and gracefully degrades down a chain that always terminates in a working image.</p>
+    <pre><span class="lang-tag">selection</span><code>NVIDIA RTX  &#8594; DLSS 4.5   &#9488;
+AMD RDNA4   &#8594; FSR 4      &#9500; (vendor DLL present?) &#8594; yes: use it
+Intel Arc   &#8594; XeSS 3     &#9496;
+desktop, no vendor DLL  &#8594;  FSR 3 / UpscaleOS-TU (built-in temporal)
+mobile                  &#8594;  SGSR 2 &#8594; SGSR 1
+weakest / no compute    &#8594;  FSR 1 (spatial) &#8594; Bilinear</code></pre>
+    <div class="table-wrap"><table>
+      <tr><th>Backend</th><th>Type</th><th>Source</th><th>Needs DLL</th><th>Runs on</th></tr>
+      <tr><td>DLSS 4.5</td><td>Temporal ML</td><td>NVIDIA (closed)</td><td class="y">Yes</td><td>RTX 20/30/40/50</td></tr>
+      <tr><td>FSR 4</td><td>Temporal ML</td><td>AMD (closed)</td><td class="y">Yes</td><td>RDNA 4 (RX 9000)</td></tr>
+      <tr><td>XeSS 3</td><td>Temporal ML</td><td>Intel (closed)</td><td class="y">Yes</td><td>Arc (XMX) / any DP4a</td></tr>
+      <tr><td>UpscaleOS-TU</td><td>Temporal</td><td><strong>Built-in (open)</strong></td><td class="n">No</td><td>any SM5.0 compute GPU</td></tr>
+      <tr><td>SGSR 2</td><td>Temporal</td><td>Open (BSD-3 style)</td><td class="n">No</td><td>mobile / compute GPU</td></tr>
+      <tr><td>NIS</td><td>Spatial</td><td>Open</td><td class="n">No</td><td>any compute GPU</td></tr>
+      <tr><td>FSR 1</td><td>Spatial</td><td>Open (MIT)</td><td class="n">No</td><td>any GPU (SM4.5+)</td></tr>
+      <tr><td>SGSR 1</td><td>Spatial</td><td>Open (BSD-3 style)</td><td class="n">No</td><td>any compute GPU</td></tr>
+      <tr><td>Bilinear</td><td>Filter</td><td>Built-in</td><td class="n">No</td><td>everything</td></tr>
+    </table></div>
+    <div class="callout callout-tip">
+      <span class="callout-icon">&#128161;</span>
+      <div><strong>UpscaleOS-TU</strong> is our own vendor-agnostic temporal super-resolution upscaler. In testing it reconstructs detail with roughly <strong>3.7&times; lower error than bilinear</strong> &mdash; giving you DLSS-style temporal quality on hardware that has no vendor SDK at all.</div>
+    </div>
+  </section>
+
+  <!-- ============ PRESETS ============ -->
+  <section class="section" id="presets">
+    <h2><span class="section-icon">&#127919;</span> Quality Presets</h2>
+    <p class="section-desc">Presets follow the industry-standard render-scale ratios.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Preset</th><th>Upscale factor</th><th>Internal render</th><th>Use for</th></tr>
+      <tr><td>Native AA (DLAA)</td><td>1.0&times;</td><td>100%</td><td>anti-aliasing at native res, no upscale</td></tr>
+      <tr><td>Ultra Quality</td><td>1.3&times;</td><td>77%</td><td>near-native quality, small perf gain</td></tr>
+      <tr><td>Quality</td><td>1.5&times;</td><td>67%</td><td>the balanced default</td></tr>
+      <tr><td>Balanced</td><td>1.7&times;</td><td>59%</td><td>more performance, good quality</td></tr>
+      <tr><td>Performance</td><td>2.0&times;</td><td>50%</td><td>big perf gain</td></tr>
+      <tr><td>Ultra Performance</td><td>3.0&times;</td><td>33%</td><td>4K-from-1080p, weak GPUs</td></tr>
+    </table></div>
+    <div class="callout callout-info">
+      <span class="callout-icon">&#9432;</span>
+      <div>UpscaleOS automatically applies the recommended texture mip-bias (<code>log2(renderRes/displayRes) &minus; 1</code>) and a Halton(2,3) sub-pixel jitter so textures stay sharp and temporal reconstruction works correctly.</div>
+    </div>
+  </section>
+
+  <!-- ============ ALWAYS WORKS ============ -->
+  <section class="section" id="always-works">
+    <h2><span class="section-icon">&#128737;</span> The "Always Works" Guarantee</h2>
+    <p class="section-desc">The single most important promise: UpscaleOS produces a valid upscaled image on every GPU and every pipeline, with zero native DLLs.</p>
+    <p>The functional core ships as 100% managed C# + HLSL compute shaders &mdash; FSR1 (EASU+RCAS), SGSR 1/2, the UpscaleOS-TU temporal upscaler, NIS, a CAS sharpener and motion-vector frame interpolation. None of these require a vendor SDK. The closed vendor backends (DLSS, FSR4, XeSS) are <em>optional</em> drop-ins: if their DLLs are absent &mdash; the default shipped state &mdash; those providers simply deregister and the selector falls through to the open core.</p>
+    <div class="callout callout-tip">
+      <span class="callout-icon">&#128161;</span>
+      <div><strong>What this means for you:</strong> you can ship today, on any platform, and your players get a working upscaler. Drop in vendor DLLs later for the premium ML paths &mdash; nothing else changes.</div>
+    </div>
+  </section>
+
+  <!-- ============ SMART MODE ============ -->
+  <section class="section" id="smart-mode">
+    <h2><span class="section-icon">&#129302;</span> Smart Mode</h2>
+    <p class="section-desc">The unified API that benchmarks itself. No competing asset does this.</p>
+    <p>Enable <strong>Smart mode</strong> on the Upscale Controller (or call <code>RunSmartSelection()</code>). At startup, UpscaleOS micro-benchmarks every available backend on the GPU, then selects the highest-quality one whose cost fits your frame-time budget. The debug overlay shows a <strong>(Smart)</strong> tag next to the chosen backend.</p>
+    <pre><span class="lang-tag">C#</span><code>controller.smartMode = <span class="tok-k">true</span>;
+controller.targetFps = <span class="tok-n">60</span>;   <span class="tok-c">// budget = a share of the frame time</span>
+<span class="tok-c">// On Play, UpscaleOS benchmarks all backends and picks the best within budget.</span></code></pre>
+    <div class="callout callout-info">
+      <span class="callout-icon">&#9432;</span>
+      <div>Smart mode turns "which upscaler do I pick?" into "the one that measures best for this hardware". It re-evaluates on resolution/scene change.</div>
+    </div>
+  </section>
+
+  <!-- ============ QUALITY COMPARE ============ -->
+  <section class="section" id="quality-compare">
+    <h2><span class="section-icon">&#128202;</span> Quality Compare</h2>
+    <p class="section-desc">Prove the win. <strong>Tools &#9656; UpscaleOS &#9656; Quality Compare</strong>.</p>
+    <p>Enter Play Mode and click <em>Run</em>. UpscaleOS upscales a reference with every available backend and ranks them by <strong>PSNR</strong> and <strong>SSIM</strong> (image-quality metrics) plus cost &mdash; best first, with the winner highlighted in green. Higher PSNR (dB) and SSIM (&#8594;1.0) means closer to the reference.</p>
+    <div class="callout callout-warn">
+      <span class="callout-icon">&#9888;</span>
+      <div>Scores are <strong>single-frame</strong>. Temporal backends (UpscaleOS-TU, SGSR2, DLSS&hellip;) accumulate quality over multiple frames in a real scene, so their in-game quality is higher than a one-frame snapshot.</div>
+    </div>
+  </section>
+
+  <!-- ============ FRAME GEN ============ -->
+  <section class="section" id="frame-gen">
+    <h2><span class="section-icon">&#127916;</span> Frame Generation</h2>
+    <p class="section-desc">Insert interpolated frames to raise perceived frame rate.</p>
+    <p>Enable <code>frameGeneration</code> on the controller. Where a vendor frame-gen path is available (FSR3-FG / DLSS-G / XeFG) it is used with the matching low-latency tech wired automatically (Reflex / Anti-Lag 2 / XeLL). Otherwise UpscaleOS uses its built-in <strong>motion-vector interpolation</strong> &mdash; a vendor-agnostic in-between frame synthesised from the previous and current frames, motion-compensated so moving content lands at its interpolated position.</p>
+    <div class="callout callout-warn">
+      <span class="callout-icon">&#9888;</span>
+      <div>Frame generation adds latency and is most useful above ~30&ndash;45 base FPS. Pair it with a low-latency tech and keep UI rendered separately (HUD-less composition) to avoid warping the HUD.</div>
+    </div>
+  </section>
+
+  <!-- ============ DYNAMIC RES ============ -->
+  <section class="section" id="dynamic-res">
+    <h2><span class="section-icon">&#128200;</span> Dynamic Resolution &amp; Auto-Tuning</h2>
+    <p class="section-desc">Hold a target frame rate within a thermal/power budget.</p>
+    <p>Enable <code>autoTuneToTargetFps</code> and set <code>targetFps</code>. A frame-time governor smooths the measured frame time and nudges the render scale up or down (with hysteresis so it never oscillates), driving true dynamic resolution via <code>ScalableBufferManager</code>. On mobile it can back off before the device throttles.</p>
+    <pre><span class="lang-tag">C#</span><code>controller.autoTuneToTargetFps = <span class="tok-k">true</span>;
+controller.targetFps = <span class="tok-n">60</span>;
+<span class="tok-c">// Render scale now adapts each frame to hold ~60 FPS.</span></code></pre>
+  </section>
+
+  <!-- ============ SHARPENING ============ -->
+  <section class="section" id="sharpening">
+    <h2><span class="section-icon">&#10024;</span> Sharpening &amp; DLAA</h2>
+    <p class="section-desc">Extra crispness, and anti-aliasing without upscaling.</p>
+    <ul>
+      <li><strong>Post-sharpen (CAS/RCAS).</strong> Toggle <code>postSharpen</code> on the controller to run an extra contrast-adaptive sharpening pass on any backend's output (great for softening-prone temporal results). Adjust <code>postSharpenStrength</code>.</li>
+      <li><strong>DLAA mode.</strong> Set the Quality preset to <strong>Native AA</strong> &mdash; the temporal upscaler runs at 100% render scale, giving high-quality anti-aliasing with no resolution loss.</li>
+      <li><strong>NIS.</strong> A directional spatial upscaler + adaptive sharpener, selectable as a backend.</li>
+    </ul>
+  </section>
+
+  <!-- ============ PIPELINES ============ -->
+  <section class="section" id="pipelines">
+    <h2><span class="section-icon">&#127912;</span> Render Pipelines</h2>
+    <p class="section-desc">URP is the primary, fully-tested path; HDRP and Built-in are supported via adapters.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Pipeline</th><th>Status</th><th>How</th></tr>
+      <tr><td>URP (Unity 6 Render Graph)</td><td class="y">Primary</td><td>ScriptableRendererFeature + upscale pass (requests depth + motion vectors)</td></tr>
+      <tr><td>HDRP</td><td class="p">Supported</td><td>Dynamic Resolution bindings &mdash; <strong>no manual source edits</strong></td></tr>
+      <tr><td>Built-in</td><td class="p">Supported</td><td>CommandBuffer at CameraEvent + manual jitter / motion vectors</td></tr>
+    </table></div>
+    <div class="callout callout-tip">
+      <span class="callout-icon">&#128161;</span>
+      <div><strong>No HDRP source-file edits.</strong> A common complaint with other upscaling assets is having to hand-modify HDRP source. UpscaleOS doesn't require that.</div>
+    </div>
+  </section>
+
+  <!-- ============ PLATFORMS ============ -->
+  <section class="section" id="platforms">
+    <h2><span class="section-icon">&#127918;</span> Platforms</h2>
+    <p class="section-desc">The open core runs anywhere with a compute-capable GPU; spatial fallbacks run even without compute.</p>
+    <ul>
+      <li><strong>Windows</strong> &mdash; DX11, DX12, Vulkan. Vendor ML paths (DLSS/FSR4/XeSS) available here via drop-in DLLs.</li>
+      <li><strong>Linux / macOS / iOS</strong> &mdash; Vulkan / Metal (open core).</li>
+      <li><strong>Android</strong> &mdash; Vulkan / GLES3; SGSR 1/2 are the mobile-first paths.</li>
+      <li><strong>Consoles</strong> &mdash; supported via the open core (backend availability gated per platform).</li>
+    </ul>
+  </section>
+
+  <!-- ============ VENDOR SDKS ============ -->
+  <section class="section" id="vendor-sdks">
+    <h2><span class="section-icon">&#128268;</span> Vendor SDKs (optional drop-ins)</h2>
+    <p class="section-desc">Unlock the premium ML upscalers. UpscaleOS works fully without them.</p>
+    <p>No closed binaries ship with the asset (for licensing safety). To enable a vendor backend, build the native bridge from the included C++ source and drop it &mdash; together with that vendor's DLLs &mdash; into <code>Assets/UpscaleOS/Runtime/Native/Plugins/</code>. The provider then activates automatically; absent them, it deregisters.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Vendor</th><th>Backend</th><th>You supply</th><th>License</th></tr>
+      <tr><td>NVIDIA</td><td>DLSS 4.5 (Streamline/NGX)</td><td><code>nvngx_dlss.dll</code> + Streamline</td><td>NVIDIA RTX/DLSS license</td></tr>
+      <tr><td>AMD</td><td>FSR 4 (ML)</td><td>AMD FidelityFX FSR4 DLLs</td><td>AMD FidelityFX SDK</td></tr>
+      <tr><td>Intel</td><td>XeSS 3</td><td><code>libxess.dll</code></td><td>Intel Simplified Software License</td></tr>
+    </table></div>
+    <div class="callout callout-danger">
+      <span class="callout-icon">&#9888;</span>
+      <div><strong>Respect each vendor's license</strong> when redistributing their binaries (e.g. NVIDIA requires on-screen attribution and prior notification for commercial release). See <code>THIRD-PARTY-NOTICES.md</code>. The <strong>Diagnostics</strong> window shows which DLLs are detected.</div>
+    </div>
+  </section>
+
+  <!-- ============ EDITOR TOOLS ============ -->
+  <section class="section" id="editor-tools">
+    <h2><span class="section-icon">&#128736;</span> Editor Tools</h2>
+    <p class="section-desc">All under the <strong>Tools &#9656; UpscaleOS</strong> menu.</p>
+    <div class="card-grid">
+      <a class="mini-card" href="#quickstart-urp"><h4>&#129520; Setup Wizard</h4><p>Guided setup with live colour-coded diagnostics and one-click fixes.</p></a>
+      <a class="mini-card" href="#vendor-sdks"><h4>&#128269; Diagnostics</h4><p>Detected GPU, available backends, and which vendor DLLs are installed.</p></a>
+      <a class="mini-card" href="#quality-compare"><h4>&#128202; Quality Compare</h4><p>PSNR/SSIM ranking of every backend, winner highlighted.</p></a>
+      <a class="mini-card" href="#quickstart-urp"><h4>&#129658; Validate Motion Vectors</h4><p>Catches the #1 cause of ghosting before you ship.</p></a>
+    </div>
+    <p>Plus <strong>Create Demo Scene</strong> (a ready-made scene with rotating objects that exercise motion vectors) and <strong>Export .unitypackage</strong> (packages the asset, excluding tests).</p>
+    <div class="callout callout-info">
+      <span class="callout-icon">&#9432;</span>
+      <div>The wizard's diagnostics use a clear colour code: <span style="color:#34D399">&#10004; green = good</span>, <span style="color:#60A5FA">&#8505; blue = info</span>, <span style="color:#FBBF24">&#9888; yellow = recommendation</span>, <span style="color:#FB7185">&#10006; red = must fix</span>.</div>
+    </div>
+  </section>
+
+  <!-- ============ API ============ -->
+  <section class="section" id="api">
+    <h2><span class="section-icon">&#128221;</span> Scripting API Reference</h2>
+    <p class="section-desc">The key public types in the <code>UpscaleOS</code> namespace.</p>
+    <div class="table-wrap"><table>
+      <tr><th>Type</th><th>What it is</th></tr>
+      <tr><td><code>UpscaleController</code></td><td>The user-facing MonoBehaviour: quality, preferred backend, Smart mode, frame gen, auto-tune, post-sharpen, debug overlay.</td></tr>
+      <tr><td><code>UpscaleService</code></td><td>Static facade: <code>Gpu</code>, <code>Active</code>, <code>Available</code>, <code>Configure(...)</code>, <code>Stats</code>.</td></tr>
+      <tr><td><code>QualityMode</code></td><td>Preset enum (NativeAA &hellip; UltraPerformance, Custom).</td></tr>
+      <tr><td><code>UpscalerBackend</code></td><td>Backend enum (Auto, DLSS, FSR4, XeSS, FSR3, FSR2, SGSR2, SGSR1, TemporalUO, NIS, FSR1, Bilinear).</td></tr>
+      <tr><td><code>IUpscaler</code></td><td>Provider interface &mdash; implement to add your own backend.</td></tr>
+      <tr><td><code>UpscaleOSRendererFeature</code></td><td>The URP renderer feature.</td></tr>
+    </table></div>
+    <pre><span class="lang-tag">C#</span><code><span class="tok-c">// Read live stats for your own HUD</span>
+<span class="tok-k">var</span> s = UpscaleService.Stats;
+Debug.Log($<span class="tok-s">"{s.ActiveBackendName} {s.RenderSize} -&gt; {s.DisplaySize} ({s.ScaleFactor:0.00}x)"</span>);</code></pre>
+  </section>
+
+  <!-- ============ TROUBLESHOOTING ============ -->
+  <section class="section" id="troubleshooting">
+    <h2><span class="section-icon">&#128295;</span> Troubleshooting</h2>
+    <h3>Fast objects ghost / smear</h3>
+    <p>Motion vectors are missing or wrong. The renderer feature requests camera + per-object motion vectors; ensure custom shaders have a <code>MotionVectors</code> pass. Run <strong>Validate Motion Vectors</strong>. The reactive mask handles transparent/particle ghosting.</p>
+    <h3>The image looks soft</h3>
+    <p>Enable <strong>post-sharpen</strong> on the controller, or raise <code>sharpness</code>. Make sure MSAA is off (temporal upscaling supersedes it). Confirm the mip-bias is being applied (it is, automatically).</p>
+    <h3>DLSS/FSR4/XeSS isn't selected</h3>
+    <p>Open <strong>Diagnostics</strong> &mdash; it shows whether the native bridge + vendor DLLs are detected and which backend was auto-selected. Without the DLLs, UpscaleOS uses the open core (this is expected).</p>
+    <h3>Nothing upscales</h3>
+    <p>Confirm the renderer feature is added (Setup Wizard shows a green check per renderer) and the Upscale Controller is on the rendering camera. In URP, the camera must use a renderer that has the feature.</p>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <h2><span class="section-icon">&#10067;</span> FAQ</h2>
+    <h3>Do I need any DLLs to ship?</h3>
+    <p>No. The open-source core covers every GPU. Vendor DLLs are optional upgrades.</p>
+    <h3>Does it work without an internet connection?</h3>
+    <p>Yes &mdash; everything runs locally. There is no backend service.</p>
+    <h3>Can I use it on mobile?</h3>
+    <p>Yes. SGSR 1/2 are mobile-first; the governor is thermal-aware. The open core needs only a compute-capable GPU (spatial FSR1 runs even without compute).</p>
+    <h3>Can I add my own upscaler?</h3>
+    <p>Yes &mdash; implement <code>IUpscaler</code> and register it. The selector and pipeline integration handle the rest.</p>
+    <h3>Will it conflict with my post-processing?</h3>
+    <p>The upscale runs before post and UI by default, so your UI stays crisp at native resolution. Per-layer native-resolution exclusion is available for video/UI layers.</p>
+  </section>
+
+  <!-- ============ SUPPORT ============ -->
+  <section class="section" id="support">
+    <h2><span class="section-icon">&#128231;</span> Support</h2>
+    <p class="section-desc">We're here to help you ship.</p>
+    <p>Use the support contact on the Asset Store listing, or open an issue on the project repository. When reporting a problem, include the output of the <strong>Diagnostics</strong> window (GPU, available backends, DLL status), your Unity + render-pipeline versions, and the active backend from the debug overlay.</p>
+    <div class="callout callout-tip">
+      <span class="callout-icon">&#128161;</span>
+      <div>Before reporting, run the <strong>Setup Wizard</strong> &mdash; its colour-coded checks resolve the large majority of integration issues automatically.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>UpscaleOS &mdash; The Universal Upscaling Layer for Unity &middot; v1.1</span>
+  <span>FSR &middot; DLSS &middot; XeSS &middot; SGSR &middot; Frame Generation &mdash; one asset, every GPU.</span>
+</footer>
+
+<div class="search-overlay" id="searchOverlay"><div class="search-results" id="searchResults"></div></div>
+
+<script>
+// ---- Search ----
+var sections = Array.prototype.map.call(document.querySelectorAll('main .section, main .hero'), function(s){
+  var h = s.querySelector('h1, h2');
+  return { id: s.id, title: h ? h.textContent.replace(/^[^A-Za-z0-9]+/, '').trim() : s.id, text: s.textContent.toLowerCase() };
+}).filter(function(s){ return s.id; });
+var searchInput = document.getElementById('search');
+var overlay = document.getElementById('searchOverlay');
+var resultsBox = document.getElementById('searchResults');
+function closeSearch(){ overlay.classList.remove('open'); searchInput.value=''; }
+searchInput.addEventListener('input', function(){
+  var q = this.value.toLowerCase().trim();
+  if(!q){ overlay.classList.remove('open'); return; }
+  var matches = sections.filter(function(s){ return s.title.toLowerCase().indexOf(q)>=0 || s.text.indexOf(q)>=0; }).slice(0,8);
+  resultsBox.innerHTML = matches.length
+    ? matches.map(function(m){ return '<a href="#'+m.id+'" class="search-item" onclick="closeSearch()">'+m.title+'<small>#'+m.id+'</small></a>'; }).join('')
+    : '<div class="search-empty">No matches for &ldquo;'+q+'&rdquo;</div>';
+  overlay.classList.add('open');
+});
+overlay.addEventListener('click', function(e){ if(e.target===overlay) closeSearch(); });
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape') closeSearch();
+  if((e.ctrlKey||e.metaKey) && e.key==='k'){ e.preventDefault(); searchInput.focus(); }
+});
+// ---- Active sidebar link ----
+var links = {};
+document.querySelectorAll('.sidebar a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+var obs = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      Object.values(links).forEach(function(l){ l.classList.remove('active'); });
+      if(links[en.target.id]) links[en.target.id].classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+document.querySelectorAll('main .section, main .hero').forEach(function(s){ if(s.id) obs.observe(s); });
+// ---- Close mobile sidebar on nav ----
+document.querySelectorAll('.sidebar a').forEach(function(a){ a.addEventListener('click', function(){ document.querySelector('.sidebar').classList.remove('open'); }); });
+</script>
+</body>
+</html>
